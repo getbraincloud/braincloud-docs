@@ -428,7 +428,7 @@ These APIs can result in the following events being sent to lobby members.
 | STARTING                | lobbyId, lobby                                                  | This message is sent once all the hosted server launch conditions have been met and a server instance is being started.                                                                                                                                                                                                                                               |
 | DIRECT_CONNECT          | lobbyId, timeoutSecs, netId, ownerCxId, peers, cipher            | The lobby type uses direct connect, and the members are trying to connect to each other peer to peer instead of launching a server. `timeoutSecs` is how long they have. Handled by the client library; a game can use it to show progress. |
 | DIRECT_CONNECT_FAILED   | lobbyId, reason                                                 | The members could not all connect to each other, so the lobby's server is being launched and the usual `ROOM_ASSIGNED` and `ROOM_READY` events follow. `reason` is `PEER_NOT_REACHED`, `TIMEOUT` or `MEMBER_LEFT`. |
-| ROOM_PROGRESS           | lobbyId, curStep, ofStep, msg                                   | The configurable Room-Progress messages are transmitted between the events of `STARTING` and `ROOM_READY`, serving to indicate the progress of the provisioning of the room server. In the case of a new host being initiated, there are a total of 5 progress steps, whereas if this is not the case, there are 4 steps. See the following example for more details. |
+| ROOM_PROGRESS           | lobbyId, curStep, ofStep, msg, variation (optional)             | The configurable Room-Progress messages are transmitted between the events of `STARTING` and `ROOM_READY`, serving to indicate the progress of the provisioning of the room server. In the case of a new host being initiated, there are a total of 5 progress steps, whereas if this is not the case, there are 4 steps. A lobby that tries direct connect sends 2 steps of its own: step 1 (`variation` `direct-connect`) when the attempt starts, then step 2 when it succeeds (`direct-connect-established`, just before `ROOM_READY`) or fails (`direct-connect-failed`). After a failed attempt, a room server that brainCloud launches sends its own steps, counted from 1 again. See the following examples for more details. |
 | ROOM_ASSIGNED           | lobbyId, connectData, passcode                                  | A room has been allocated for this lobby. `connectData` is likely incompolete. Each lobby member receives a random alphanumeric passcode for use in connecting to the room server to guard against impersonation.                                                                                                                                                     |
 | ROOM_READY              | lobbyId, connectData, passcode                                  | Go connect to the specified room. Will normally be immediately followed by DISBANDED. The same passcode as sent in ROOM_ASSIGNED will be repeated here as well. When the members connected directly, `connectData.type` is `"direct"`, there is no server address, and no `ROOM_ASSIGNED` comes first: connect with [ConnectFromRoomReady](/api/capi/relay/connectfromroomready).                                                                                                                                                                                                       |
 | DISBANDED               | lobbyId, reason, msg (optional)                                 | The lobby has been terminated. The returned `reason` is mapped with `code` (including `TIMEOUT`, `ROOM_READY`, `ROOM_READY_TIMEOUT`, `ROOM_CANCELLED`, `ERROR_ASSIGNING_ROOM`, `ERROR_LAUNCHING_ROOM`, `HOSTING_NOT_ENABLED`, `SERVER_MAX_REACHED`, `BY_REQUEST`) and `desc`.                                                                                         |
@@ -489,6 +489,23 @@ An example of ROOM_PROGRESS messages when a host is found:
     }
   }
 }
+```
+
+An example of ROOM_PROGRESS messages for a lobby that tries direct connect. When the members connect to each other:
+
+```json
+{"service":"lobby","operation":"DIRECT_CONNECT","data":{"lobbyId":"23649:CursorPartyV2:4187","timeoutSecs":6,"netId":0,"ownerCxId":"...","peers":[...],"cipher":"chacha20-poly1305"}}
+{"service":"lobby","operation":"ROOM_PROGRESS","data":{"lobbyId":"23649:CursorPartyV2:4187","curStep":1,"ofStep":2,"msg":"Attempting direct player connection","variation":"direct-connect"}}
+{"service":"lobby","operation":"ROOM_PROGRESS","data":{"lobbyId":"23649:CursorPartyV2:4187","curStep":2,"ofStep":2,"msg":"Direct connection established","variation":"direct-connect-established"}}
+{"service":"lobby","operation":"ROOM_READY","data":{"lobbyId":"23649:CursorPartyV2:4187","connectData":{"type":"direct","peers":[...]}}}
+```
+
+When they can't, the lobby's server is launched instead, and its own progress steps follow:
+
+```json
+{"service":"lobby","operation":"ROOM_PROGRESS","data":{"lobbyId":"23649:CursorPartyV2:4187","curStep":2,"ofStep":2,"msg":"Direct connection failed - Launching server","variation":"direct-connect-failed"}}
+{"service":"lobby","operation":"DIRECT_CONNECT_FAILED","data":{"lobbyId":"23649:CursorPartyV2:4187","reason":"TIMEOUT"}}
+{"service":"lobby","operation":"ROOM_PROGRESS","data":{"lobbyId":"23649:CursorPartyV2:4187","curStep":1,"ofStep":4,"msg":"Host lookup","variation":"host-found"}}
 ```
 
 ```json
