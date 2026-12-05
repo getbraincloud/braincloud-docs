@@ -1,21 +1,23 @@
+// Develop docs: builds the develop branch and publishes it to
+// https://docs-internal.braincloudservers.com/ (s3://bcapidocs-dev).
+//
+// Run by the brainCloud_Docusaurus_Docs_develop job on jenkins.bitheads.com.
+// The node24aws-agent pod has Node 24 and aws-cli (Docusaurus 3.9 needs Node >= 20).
 pipeline {
-    agent { 
-        node {
-            label 'flutter&&linux'
-            }
-        }
+    agent { label 'node24aws-agent' }
+    options {
+        timeout(time: 60, unit: 'MINUTES')
+        timestamps()
+        disableConcurrentBuilds()
+    }
     stages {
         stage('Build') {
             steps {
-                echo "Building..."
+                // Site name/URL, Algolia search-only key (public) and GA tag
                 sh '''
-                export NVM_DIR="$HOME/.nvm"
-                [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-                [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+                node --version
                 npm install --legacy-peer-deps
-                node -e 'console.log(v8.getHeapStatistics().heap_size_limit/(1024*1024))'
                 export NODE_OPTIONS="--max-old-space-size=8192"
-                pwd
                 sed -i -e 's/__DOCSNAME__/brainCloud Docs (DEV)/g' docusaurus.config.js
                 sed -i -e 's/__DOCSURL__/docs-internal/g' docusaurus.config.js
                 sed -i -e 's/__APPID__/5T9F73JFG3/g' docusaurus.config.js
@@ -25,47 +27,19 @@ pipeline {
                 '''
             }
         }
-        stage('Test') {
-            steps {
-                echo "Testing..."
-                sh '''
-                touch bcdoc-test.txt
-                rm bcdoc-*.*
-                '''
-            }
-        }
         stage('Deliver') {
             steps {
-                echo 'Deliver...'
-                sh '''
-                aws --profile JenkinsAPIDOCSS3Bucket s3 sync build s3://bcapidocs-dev --delete
-                zip -r "bcdoc-${BUILD_ID}.zip" build
-                '''
-            }
-        }
-        stage('Record Node Name') {
-            steps {
-                script {
-                    sh '''
-                    echo ${NODE_NAME} > upstream_node.txt
-                    '''
+                withCredentials([usernamePassword(credentialsId: 'bcapidocs-s3-sync',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID', passwordVariable: 'AWS_SECRET_ACCESS_KEY')]) {
+                    sh 'AWS_DEFAULT_REGION=us-east-1 aws s3 sync build s3://bcapidocs-dev --delete --only-show-errors'
                 }
-                archiveArtifacts artifacts: 'upstream_node.txt', fingerprint: true
-                echo "this job ran on node: ${NODE_NAME}"
             }
         }
     }
-
     post {
         success {
-            echo "Triggering index job with node: ${env.NODE_NAME}"
-
-            build job: 'node_bcdocs_develop_index',
-                  wait: false,
-                  quietPeriod: 3600,
-                  parameters: [
-                      string(name: 'UPSTREAM_NODE', value: env.NODE_NAME)
-                  ]
+            // Algolia re-index; the index job waits an hour (its quiet period) before it runs.
+            build job: 'node_bcdocs_develop_index', wait: false
         }
     }
 }
