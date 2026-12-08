@@ -13,6 +13,7 @@ Some general utility methods with app scope.
 * [SysGetDailyCounts](/api/capi/globalapp/sysgetdailycounts)
 * [SysGetMonthlyCounts](/api/capi/globalapp/sysgetmonthlycounts)
 * [SysGetAppSecret](/api/capi/globalapp/sysgetappsecret)
+* [SysGetPlatformIntegration](/api/capi/globalapp/sysgetplatformintegration) (Cloud Code only: S2S calls it through an S2S-callable script)
 * [ReadSelectedProperties](/api/capi/globalapp/readselectedproperties)
 * [ReadPropertiesInCategories](/api/capi/globalapp/readpropertiesincategories)
 * [SysCreatePropertyString](/api/capi/globalapp/syscreatepropertystring)

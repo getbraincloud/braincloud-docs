@@ -31,6 +31,7 @@ This service also provides APIs for reading the analytics counts of the app.
 ### Other App info:
 
 * [SysGetAppSecret](/api/capi/globalapp/sysgetappsecret)
+* [SysGetPlatformIntegration](/api/capi/globalapp/sysgetplatformintegration)
 * [SysAddLegacyFlaggedUser](/api/capi/globalapp/sysaddlegacyflaggeduser)
 * [SysGetLegacyFlaggedUserData](/api/capi/globalapp/sysgetlegacyflaggeduserdata)
 * [SysGetLegacyFlaggedUserDataList](/api/capi/globalapp/sysgetlegacyflaggeduserdatalist)
