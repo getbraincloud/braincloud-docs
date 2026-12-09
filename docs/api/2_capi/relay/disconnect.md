@@ -28,8 +28,8 @@ Disconnect from the relay server.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->disconnect();
+```objectivec
+[[<%= data.branding.codePrefix %> relayService] disconnect];
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Disconnect from the relay server.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->disconnect();
+```java
+<%= data.branding.codePrefix %>.getRelayService().disconnect();
 ```
 
 ```mdx-code-block

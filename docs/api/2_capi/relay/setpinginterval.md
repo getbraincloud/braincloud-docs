@@ -35,8 +35,8 @@ float interval = 10;
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->SetPingInterval(10);
+```objectivec
+[[<%= data.branding.codePrefix %> relayService] setPingInterval:10]; // seconds
 ```
 
 ```mdx-code-block
@@ -44,8 +44,8 @@ float interval = 10;
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->SetPingInterval(10);
+```java
+<%= data.branding.codePrefix %>.getRelayService().setPingInterval(10); // seconds
 ```
 
 ```mdx-code-block

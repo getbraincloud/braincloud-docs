@@ -43,8 +43,10 @@ RSDataCallback rsDataCallback = (response) =>
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->sendToAll(const uint8_t* in_data, int in_size, bool in_reliable, bool in_ordered, eRelayChannel in_channel);
+```objectivec
+NSData *data = [@"Hello" dataUsingEncoding:NSUTF8StringEncoding];
+
+[[<%= data.branding.codePrefix %> relayService] sendToAll:data reliable:YES ordered:YES channel:0];
 ```
 
 ```mdx-code-block
@@ -52,8 +54,10 @@ RSDataCallback rsDataCallback = (response) =>
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->sendToAll(const uint8_t* in_data, int in_size, bool in_reliable, bool in_ordered, eRelayChannel in_channel);
+```java
+byte[] data = "Hello".getBytes(StandardCharsets.UTF_8);
+
+<%= data.branding.codePrefix %>.getRelayService().sendToAll(data, true, true, RelayService.CHANNEL_HIGH_PRIORITY_1);
 ```
 
 ```mdx-code-block

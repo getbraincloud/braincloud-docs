@@ -28,8 +28,8 @@ Returns the profileId associated with a netId.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getProfileIdForNetId();
+```objectivec
+NSString *profileId = [[<%= data.branding.codePrefix %> relayService] getProfileIdForNetId:netId];
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Returns the profileId associated with a netId.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getProfileIdForNetId();
+```java
+String profileId = <%= data.branding.codePrefix %>.getRelayService().getProfileIdForNetId(netId);
 ```
 
 ```mdx-code-block

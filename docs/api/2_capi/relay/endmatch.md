@@ -46,9 +46,10 @@ const char* payloadJson = "{\"key\":\"value\"}";
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-const char* payloadJson = "{\"key\":\"value\"}";
-<%= data.branding.codePrefix %>->getRelayService()->endMatch(payloadJson, this);
+```objectivec
+NSString *payloadJson = @"{\"key\":\"value\"}";
+
+[[<%= data.branding.codePrefix %> relayService] endMatch:payloadJson];
 ```
 
 ```mdx-code-block
@@ -56,9 +57,11 @@ const char* payloadJson = "{\"key\":\"value\"}";
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-const char* payloadJson = "{\"key\":\"value\"}";
-<%= data.branding.codePrefix %>->getRelayService()->endMatch(payloadJson, this);
+```java
+JSONObject payload = new JSONObject();
+payload.put("key", "value");
+
+<%= data.branding.codePrefix %>.getRelayService().endMatch(payload);
 ```
 
 ```mdx-code-block

@@ -51,8 +51,23 @@ FailureCallback failureCallback = (status, code, error, cbObject) =>
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->connect(eRelayConnectionType.WEBSOCKET, server.host, port, server.passcode, server.lobbyId, this);
+```objectivec
+BCRelayConnectSuccessCompletionBlock successBlock = ^(NSString *jsonData, BCCallbackObject cbObject) {
+    NSLog(@"Connected");
+};
+BCRelayConnectFailureCompletionBlock failureBlock = ^(NSString *errorMessage, BCCallbackObject cbObject) {
+    NSLog(@"Failed | %@", errorMessage);
+};
+
+// host, port, passcode and lobbyId come from the lobby's ROOM_ASSIGNED event
+[[<%= data.branding.codePrefix %> relayService] connect:BC_CONNECTION_TYPE_WS
+                                host:host
+                                port:port
+                            passcode:passcode
+                             lobbyId:lobbyId
+                      connectSuccess:successBlock
+                      connectFailure:failureBlock
+                            cbObject:nil];
 ```
 
 ```mdx-code-block
@@ -60,8 +75,24 @@ FailureCallback failureCallback = (status, code, error, cbObject) =>
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->connect(eRelayConnectionType.WEBSOCKET, server.host, port, server.passcode, server.lobbyId, this);
+```java
+// this implements IRelayConnectCallback
+// The options come from the lobby's ROOM_ASSIGNED event
+JSONObject options = new JSONObject();
+options.put("ssl", false);
+options.put("host", connectData.getString("address"));
+options.put("port", connectData.getJSONObject("ports").getInt("ws"));
+options.put("passcode", data.getString("passcode"));
+options.put("lobbyId", data.getString("lobbyId"));
+
+<%= data.branding.codePrefix %>.getRelayService().connect(RelayConnectionType.WEBSOCKET, options, this);
+
+public void relayConnectSuccess(JSONObject jsonData) {
+    System.out.println("Connected");
+}
+public void relayConnectFailure(String errorMessage) {
+    System.out.println("Failed | " + errorMessage);
+}
 ```
 
 ```mdx-code-block

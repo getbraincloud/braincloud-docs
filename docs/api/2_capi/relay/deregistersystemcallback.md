@@ -28,8 +28,8 @@ Deregister callback for RelayServer system messages.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->deregisterSystemCallback();
+```objectivec
+[[<%= data.branding.codePrefix %> relayService] deregisterSystemCallback];
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Deregister callback for RelayServer system messages.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->deregisterSystemCallback();
+```java
+<%= data.branding.codePrefix %>.getRelayService().deregisterSystemCallback();
 ```
 
 ```mdx-code-block

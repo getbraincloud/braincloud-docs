@@ -28,8 +28,8 @@ Get the lobby's owner Connection Id.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getOwnerCxId();
+```objectivec
+NSString *ownerCxId = [<%= data.branding.codePrefix %> relayService].ownerCxId;
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Get the lobby's owner Connection Id.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getOwnerCxId();
+```java
+String ownerCxId = <%= data.branding.codePrefix %>.getRelayService().getOwnerCxId();
 ```
 
 ```mdx-code-block

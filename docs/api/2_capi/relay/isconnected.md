@@ -28,8 +28,8 @@ Returns whether or not we have a successful connection with the relay server.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->isConnected();
+```objectivec
+BOOL connected = [<%= data.branding.codePrefix %> relayService].isConnected;
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Returns whether or not we have a successful connection with the relay server.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->isConnected();
+```java
+boolean connected = <%= data.branding.codePrefix %>.getRelayService().isConnected();
 ```
 
 ```mdx-code-block

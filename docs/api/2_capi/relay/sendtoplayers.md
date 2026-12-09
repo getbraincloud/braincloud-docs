@@ -44,8 +44,11 @@ RSDataCallback rsDataCallback = (response) =>
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->sendToPlayers(const uint8_t* in_data, int in_size, uint64_t in_playerMask, bool in_reliable, bool in_ordered, eRelayChannel in_channel);
+```objectivec
+NSData *data = [@"Hello" dataUsingEncoding:NSUTF8StringEncoding];
+uint64_t playerMask = (1ULL << 1) | (1ULL << 3); // net ids 1 and 3
+
+[[<%= data.branding.codePrefix %> relayService] sendToPlayers:data playerMask:playerMask reliable:YES ordered:YES channel:0];
 ```
 
 ```mdx-code-block
@@ -53,8 +56,11 @@ RSDataCallback rsDataCallback = (response) =>
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->sendToPlayers(const uint8_t* in_data, int in_size, uint64_t in_playerMask, bool in_reliable, bool in_ordered, eRelayChannel in_channel);
+```java
+byte[] data = "Hello".getBytes(StandardCharsets.UTF_8);
+long playerMask = (1L << 1) | (1L << 3); // net ids 1 and 3
+
+<%= data.branding.codePrefix %>.getRelayService().sendToPlayers(data, playerMask, true, true, RelayService.CHANNEL_HIGH_PRIORITY_1);
 ```
 
 ```mdx-code-block

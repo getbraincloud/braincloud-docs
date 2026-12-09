@@ -42,8 +42,12 @@ static void relayCallback(byte[] data)
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->RegisterRelayCallback(this);
+```objectivec
+BCRelayEventBlock eventBlock = ^(int netId, NSData *data, BCCallbackObject cbObject) {
+    // Your code
+};
+
+[[<%= data.branding.codePrefix %> relayService] registerRelayCallback:eventBlock cbObject:nil];
 ```
 
 ```mdx-code-block
@@ -51,8 +55,13 @@ static void relayCallback(byte[] data)
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->RegisterRelayCallback(this);
+```java
+// this implements IRelayCallback
+<%= data.branding.codePrefix %>.getRelayService().registerRelayCallback(this);
+
+public void relayCallback(int netId, byte[] bytes) {
+    // Your code
+}
 ```
 
 ```mdx-code-block

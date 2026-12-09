@@ -30,8 +30,8 @@ When the players are connected directly (see [direct connect](/api/capi/relay/en
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getPing();
+```objectivec
+int ping = [<%= data.branding.codePrefix %> relayService].ping;
 ```
 
 ```mdx-code-block
@@ -39,8 +39,8 @@ When the players are connected directly (see [direct connect](/api/capi/relay/en
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getPing();
+```java
+int ping = <%= data.branding.codePrefix %>.getRelayService().getPing();
 ```
 
 ```mdx-code-block

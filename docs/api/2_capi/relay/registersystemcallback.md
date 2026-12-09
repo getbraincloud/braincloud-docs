@@ -33,8 +33,12 @@ RSDataCallback rsDataCallback = (response) =>
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->registerSystemCallback(this);
+```objectivec
+BCRelaySystemEventBlock eventBlock = ^(NSString *jsonResponse, BCCallbackObject cbObject) {
+    // op is CONNECT, NET_ID, DISCONNECT or MIGRATE_OWNER
+};
+
+[[<%= data.branding.codePrefix %> relayService] registerSystemCallback:eventBlock cbObject:nil];
 ```
 
 ```mdx-code-block
@@ -42,8 +46,13 @@ RSDataCallback rsDataCallback = (response) =>
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->registerSystemCallback(this);
+```java
+// this implements IRelaySystemCallback
+<%= data.branding.codePrefix %>.getRelayService().registerSystemCallback(this);
+
+public void relaySystemCallback(JSONObject jsonData) {
+    // jsonData.getString("op") is CONNECT, NET_ID, DISCONNECT or MIGRATE_OWNER
+}
 ```
 
 ```mdx-code-block

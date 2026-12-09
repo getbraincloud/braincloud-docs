@@ -28,8 +28,8 @@ Returns the RTT connection Id associated with a netId.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getCxIdForNetId();
+```objectivec
+NSString *cxId = [[<%= data.branding.codePrefix %> relayService] getCxIdForNetId:netId];
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Returns the RTT connection Id associated with a netId.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getCxIdForNetId();
+```java
+String cxId = <%= data.branding.codePrefix %>.getRelayService().getCxIdForNetId(netId);
 ```
 
 ```mdx-code-block

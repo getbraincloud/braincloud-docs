@@ -28,8 +28,8 @@ Deregisters callback for relay messages coming from peers.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->deregisterRelayCallback();
+```objectivec
+[[<%= data.branding.codePrefix %> relayService] deregisterRelayCallback];
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Deregisters callback for relay messages coming from peers.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->deregisterRelayCallback();
+```java
+<%= data.branding.codePrefix %>.getRelayService().deregisterRelayCallback();
 ```
 
 ```mdx-code-block

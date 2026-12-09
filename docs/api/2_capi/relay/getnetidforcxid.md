@@ -28,8 +28,8 @@ Returns the netId associated with a connection Id.
 <TabItem value="objectivec" label="Obj-C">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getNetIdForCxId();
+```objectivec
+int netId = [[<%= data.branding.codePrefix %> relayService] getNetIdForCxId:cxId];
 ```
 
 ```mdx-code-block
@@ -37,8 +37,8 @@ Returns the netId associated with a connection Id.
 <TabItem value="java" label="Java">
 ```
 
-```cpp
-<%= data.branding.codePrefix %>->getRelayService()->getNetIdForCxId();
+```java
+int netId = <%= data.branding.codePrefix %>.getRelayService().getNetIdForCxId(cxId);
 ```
 
 ```mdx-code-block
