@@ -3,7 +3,7 @@
 Returns whether direct connect offers this player's local network addresses, as set by [SetDirectConnectLocalAddresses](/api/capi/relay/setdirectconnectlocaladdresses).
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Usage
@@ -24,7 +24,7 @@ bool include = <%= data.branding.codePrefix %>.RelayService.GetDirectConnectLoca
 ```
 
 ```cpp
-// N/A
+bool include = <%= data.branding.codePrefix %>->getRelayService()->getDirectConnectLocalAddresses();
 ```
 
 ```mdx-code-block
@@ -33,7 +33,7 @@ bool include = <%= data.branding.codePrefix %>.RelayService.GetDirectConnectLoca
 ```
 
 ```objectivec
-// N/A
+bool include = [[<%= data.branding.codePrefix %> relayService] getDirectConnectLocalAddresses];
 ```
 
 ```mdx-code-block
@@ -42,7 +42,7 @@ bool include = <%= data.branding.codePrefix %>.RelayService.GetDirectConnectLoca
 ```
 
 ```java
-// N/A
+boolean include = <%= data.branding.codePrefix %>.getRelayService().getDirectConnectLocalAddresses();
 ```
 
 ```mdx-code-block
@@ -51,7 +51,7 @@ bool include = <%= data.branding.codePrefix %>.RelayService.GetDirectConnectLoca
 ```
 
 ```javascript
-// N/A
+var include = <%= data.branding.codePrefix %>.relay.getDirectConnectLocalAddresses();
 ```
 
 ```mdx-code-block
@@ -60,7 +60,7 @@ bool include = <%= data.branding.codePrefix %>.RelayService.GetDirectConnectLoca
 ```
 
 ```dart
-// N/A
+bool include = <%= data.branding.codePrefix %>.relayService.getDirectConnectLocalAddresses();
 ```
 
 ```mdx-code-block
@@ -78,7 +78,7 @@ bool include = <%= data.branding.codePrefix %>.RelayService.GetDirectConnectLoca
 ```
 
 ```gdscript
-N/A
+var include: bool = <%= data.branding.codePrefix %>.relay_service.get_direct_connect_local_addresses()
 ```
 
 ```mdx-code-block
@@ -87,7 +87,7 @@ N/A
 ```
 
 ```lua
--- N/A
+local include = <%= data.branding.codePrefix %>.relay:getDirectConnectLocalAddresses()
 ```
 
 ```mdx-code-block

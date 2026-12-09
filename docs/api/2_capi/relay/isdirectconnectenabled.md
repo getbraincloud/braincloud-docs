@@ -3,7 +3,7 @@
 Returns whether this player takes part in direct connect, as set by [EnableDirectConnect](/api/capi/relay/enabledirectconnect).
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Usage
@@ -24,7 +24,7 @@ bool enabled = <%= data.branding.codePrefix %>.RelayService.IsDirectConnectEnabl
 ```
 
 ```cpp
-// N/A
+bool enabled = <%= data.branding.codePrefix %>->getRelayService()->isDirectConnectEnabled();
 ```
 
 ```mdx-code-block
@@ -33,7 +33,7 @@ bool enabled = <%= data.branding.codePrefix %>.RelayService.IsDirectConnectEnabl
 ```
 
 ```objectivec
-// N/A
+bool enabled = [[<%= data.branding.codePrefix %> relayService] isDirectConnectEnabled];
 ```
 
 ```mdx-code-block
@@ -42,7 +42,7 @@ bool enabled = <%= data.branding.codePrefix %>.RelayService.IsDirectConnectEnabl
 ```
 
 ```java
-// N/A
+boolean enabled = <%= data.branding.codePrefix %>.getRelayService().isDirectConnectEnabled();
 ```
 
 ```mdx-code-block
@@ -51,7 +51,7 @@ bool enabled = <%= data.branding.codePrefix %>.RelayService.IsDirectConnectEnabl
 ```
 
 ```javascript
-// N/A
+var enabled = <%= data.branding.codePrefix %>.relay.isDirectConnectEnabled();
 ```
 
 ```mdx-code-block
@@ -60,7 +60,7 @@ bool enabled = <%= data.branding.codePrefix %>.RelayService.IsDirectConnectEnabl
 ```
 
 ```dart
-// N/A
+bool enabled = <%= data.branding.codePrefix %>.relayService.isDirectConnectEnabled();
 ```
 
 ```mdx-code-block
@@ -78,7 +78,7 @@ bool enabled = <%= data.branding.codePrefix %>.RelayService.IsDirectConnectEnabl
 ```
 
 ```gdscript
-N/A
+var enabled: bool = <%= data.branding.codePrefix %>.relay_service.is_direct_connect_enabled()
 ```
 
 ```mdx-code-block
@@ -87,7 +87,7 @@ N/A
 ```
 
 ```lua
--- N/A
+local enabled = <%= data.branding.codePrefix %>.relay:isDirectConnectEnabled()
 ```
 
 ```mdx-code-block

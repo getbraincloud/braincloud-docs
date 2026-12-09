@@ -3,7 +3,7 @@
 Sets whether direct connect offers this player's local network addresses. Two players behind the same router usually need them to connect to each other directly; without them, they usually use the lobby's server.
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Method Parameters
@@ -36,7 +36,7 @@ On by default on every platform except iOS, where using the local network may sh
 ```
 
 ```cpp
-// N/A
+<%= data.branding.codePrefix %>->getRelayService()->setDirectConnectLocalAddresses(true);
 ```
 
 ```mdx-code-block
@@ -45,7 +45,7 @@ On by default on every platform except iOS, where using the local network may sh
 ```
 
 ```objectivec
-// N/A
+[[<%= data.branding.codePrefix %> relayService] setDirectConnectLocalAddresses:true];
 ```
 
 ```mdx-code-block
@@ -54,7 +54,7 @@ On by default on every platform except iOS, where using the local network may sh
 ```
 
 ```java
-// N/A
+<%= data.branding.codePrefix %>.getRelayService().setDirectConnectLocalAddresses(true);
 ```
 
 ```mdx-code-block
@@ -63,7 +63,7 @@ On by default on every platform except iOS, where using the local network may sh
 ```
 
 ```javascript
-// N/A
+<%= data.branding.codePrefix %>.relay.setDirectConnectLocalAddresses(true);
 ```
 
 ```mdx-code-block
@@ -72,7 +72,7 @@ On by default on every platform except iOS, where using the local network may sh
 ```
 
 ```dart
-// N/A
+<%= data.branding.codePrefix %>.relayService.setDirectConnectLocalAddresses(true);
 ```
 
 ```mdx-code-block
@@ -90,7 +90,7 @@ On by default on every platform except iOS, where using the local network may sh
 ```
 
 ```gdscript
-N/A
+<%= data.branding.codePrefix %>.relay_service.set_direct_connect_local_addresses(true)
 ```
 
 ```mdx-code-block
@@ -99,7 +99,7 @@ N/A
 ```
 
 ```lua
--- N/A
+<%= data.branding.codePrefix %>.relay:setDirectConnectLocalAddresses(true)
 ```
 
 ```mdx-code-block

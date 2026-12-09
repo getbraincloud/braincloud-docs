@@ -3,7 +3,7 @@
 Returns whether this player is connecting or connected to the other players directly, peer to peer, rather than through a relay server.
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Usage
@@ -27,7 +27,10 @@ if (<%= data.branding.codePrefix %>.RelayService.IsDirect)
 ```
 
 ```cpp
-// N/A
+if (<%= data.branding.codePrefix %>->getRelayService()->isDirect())
+{
+    std::cout << "This match is connected peer to peer" << std::endl;
+}
 ```
 
 ```mdx-code-block
@@ -36,7 +39,9 @@ if (<%= data.branding.codePrefix %>.RelayService.IsDirect)
 ```
 
 ```objectivec
-// N/A
+if ([[<%= data.branding.codePrefix %> relayService] isDirect]) {
+    NSLog(@"This match is connected peer to peer");
+}
 ```
 
 ```mdx-code-block
@@ -45,7 +50,9 @@ if (<%= data.branding.codePrefix %>.RelayService.IsDirect)
 ```
 
 ```java
-// N/A
+if (<%= data.branding.codePrefix %>.getRelayService().isDirect()) {
+    System.out.println("This match is connected peer to peer");
+}
 ```
 
 ```mdx-code-block
@@ -54,7 +61,9 @@ if (<%= data.branding.codePrefix %>.RelayService.IsDirect)
 ```
 
 ```javascript
-// N/A
+if (<%= data.branding.codePrefix %>.relay.isDirect()) {
+    console.log("This match is connected peer to peer");
+}
 ```
 
 ```mdx-code-block
@@ -63,7 +72,9 @@ if (<%= data.branding.codePrefix %>.RelayService.IsDirect)
 ```
 
 ```dart
-// N/A
+if (<%= data.branding.codePrefix %>.relayService.isDirect()) {
+  print("This match is connected peer to peer");
+}
 ```
 
 ```mdx-code-block
@@ -81,7 +92,8 @@ if (<%= data.branding.codePrefix %>.RelayService.IsDirect)
 ```
 
 ```gdscript
-N/A
+if <%= data.branding.codePrefix %>.relay_service.is_direct():
+	print("This match is connected peer to peer")
 ```
 
 ```mdx-code-block
@@ -90,7 +102,9 @@ N/A
 ```
 
 ```lua
--- N/A
+if <%= data.branding.codePrefix %>.relay:isDirect() then
+    print("This match is connected peer to peer")
+end
 ```
 
 ```mdx-code-block

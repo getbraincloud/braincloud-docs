@@ -3,7 +3,7 @@
 Opts this player in to lobby direct connect. When a lobby whose type has direct connect turned on starts, its players first try to connect to each other peer to peer. If every player reaches every other, the match runs without a relay server; if not, the lobby launches its server as usual. Off by default.
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Method Parameters
@@ -41,7 +41,8 @@ Direct connect is available in the C# client library from 6.2.
 ```
 
 ```cpp
-// N/A
+// Once, after initializing <%= data.branding.productName %> and before enabling RTT
+<%= data.branding.codePrefix %>->getRelayService()->enableDirectConnect(true);
 ```
 
 ```mdx-code-block
@@ -50,7 +51,8 @@ Direct connect is available in the C# client library from 6.2.
 ```
 
 ```objectivec
-// N/A
+// Once, after initializing <%= data.branding.productName %> and before enabling RTT
+[[<%= data.branding.codePrefix %> relayService] enableDirectConnect:true];
 ```
 
 ```mdx-code-block
@@ -59,7 +61,8 @@ Direct connect is available in the C# client library from 6.2.
 ```
 
 ```java
-// N/A
+// Once, after initializing <%= data.branding.productName %> and before enabling RTT
+<%= data.branding.codePrefix %>.getRelayService().enableDirectConnect(true);
 ```
 
 ```mdx-code-block
@@ -68,7 +71,8 @@ Direct connect is available in the C# client library from 6.2.
 ```
 
 ```javascript
-// N/A
+// Once, after initializing <%= data.branding.productName %> and before enabling RTT (Node only)
+<%= data.branding.codePrefix %>.relay.enableDirectConnect(true);
 ```
 
 ```mdx-code-block
@@ -77,7 +81,8 @@ Direct connect is available in the C# client library from 6.2.
 ```
 
 ```dart
-// N/A
+// Once, after initializing <%= data.branding.productName %> and before enabling RTT
+<%= data.branding.codePrefix %>.relayService.enableDirectConnect(true);
 ```
 
 ```mdx-code-block
@@ -95,7 +100,8 @@ Direct connect is available in the C# client library from 6.2.
 ```
 
 ```gdscript
-N/A
+# Once, after initializing <%= data.branding.productName %> and before enabling RTT
+<%= data.branding.codePrefix %>.relay_service.enable_direct_connect(true)
 ```
 
 ```mdx-code-block
@@ -104,7 +110,8 @@ N/A
 ```
 
 ```lua
--- N/A
+-- Once, after initializing <%= data.branding.productName %> and before enabling RTT
+<%= data.branding.codePrefix %>.relay:enableDirectConnect(true)
 ```
 
 ```mdx-code-block

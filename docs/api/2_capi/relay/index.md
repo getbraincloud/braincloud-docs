@@ -259,7 +259,7 @@ To use it:
 -   Opt each player in with [EnableDirectConnect](/api/capi/relay/enabledirectconnect). It is off by default.
 -   Connect from the lobby's `ROOM_READY` event with [ConnectFromRoomReady](/api/capi/relay/connectfromroomready). A direct lobby's `ROOM_READY` has no server address, and no `ROOM_ASSIGNED` event comes before it.
 
-Traffic between players connected directly is always authenticated, and is also encrypted when every player's game includes the client library's encryption option. A player who drops out can't rejoin a direct match. Direct connect is available in the C# client library, and not on WebGL.
+Traffic between players connected directly is always authenticated, and is also encrypted when every player's game includes the client library's encryption option. Players who go silent during a direct match can be retried with [ResumeDirect](/api/capi/relay/resumedirect), and a player who left can connect back into the same lobby within 60 seconds, unless the match has ended or they were the last to leave. Direct connect isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 
 ### API Summary
 
@@ -290,6 +290,9 @@ Traffic between players connected directly is always authenticated, and is also 
 -   [GetDirectConnectLocalAddresses](/api/capi/relay/getdirectconnectlocaladdresses) - Returns whether direct connect offers this player's local network addresses.
 -   [IsDirect](/api/capi/relay/isdirect) - Returns whether this player is connected peer to peer rather than through a relay server.
 -   [GetConnectionType](/api/capi/relay/getconnectiontype) - Returns how this player is connected: WEBSOCKET, TCP, UDP or DIRECT.
+-   [ResumeDirect](/api/capi/relay/resumedirect) - Reconnect to the players who went silent in a running direct match.
+-   [EnableDirectStatus](/api/capi/relay/enabledirectstatus) - Send DIRECT_STATUS progress messages to the system callback.
+-   [IsDirectStatusEnabled](/api/capi/relay/isdirectstatusenabled) - Returns whether DIRECT_STATUS messages are sent to the system callback.
 
 ### Callbacks
 

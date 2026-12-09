@@ -1,9 +1,9 @@
 # GetConnectionType
 
-Returns how this player is connecting or connected to the other players: `WEBSOCKET`, `TCP` or `UDP` to a relay server, `DIRECT` peer to peer, or `INVALID` when not connecting or connected.
+Returns how this player is connecting or connected to the other players: `WEBSOCKET`, `TCP` or `UDP` to a relay server (in C++, `WS`, `WSS`, `TCP` or `UDP`), `DIRECT` peer to peer, or `INVALID` when not connecting or connected.
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Usage
@@ -24,7 +24,7 @@ RelayConnectionType connectionType = <%= data.branding.codePrefix %>.RelayServic
 ```
 
 ```cpp
-// N/A
+eRelayConnectionType connectionType = <%= data.branding.codePrefix %>->getRelayService()->getConnectionType();
 ```
 
 ```mdx-code-block
@@ -33,7 +33,7 @@ RelayConnectionType connectionType = <%= data.branding.codePrefix %>.RelayServic
 ```
 
 ```objectivec
-// N/A
+BCRelayConnectionType connectionType = [[<%= data.branding.codePrefix %> relayService] getConnectionType];
 ```
 
 ```mdx-code-block
@@ -42,7 +42,7 @@ RelayConnectionType connectionType = <%= data.branding.codePrefix %>.RelayServic
 ```
 
 ```java
-// N/A
+RelayConnectionType connectionType = <%= data.branding.codePrefix %>.getRelayService().getConnectionType();
 ```
 
 ```mdx-code-block
@@ -51,7 +51,8 @@ RelayConnectionType connectionType = <%= data.branding.codePrefix %>.RelayServic
 ```
 
 ```javascript
-// N/A
+// <%= data.branding.codePrefix %>.relay.ConnectionType.WEBSOCKET, DIRECT or INVALID
+var connectionType = <%= data.branding.codePrefix %>.relay.getConnectionType();
 ```
 
 ```mdx-code-block
@@ -60,7 +61,7 @@ RelayConnectionType connectionType = <%= data.branding.codePrefix %>.RelayServic
 ```
 
 ```dart
-// N/A
+RelayConnectionType connectionType = <%= data.branding.codePrefix %>.relayService.getConnectionType();
 ```
 
 ```mdx-code-block
@@ -78,7 +79,8 @@ RelayConnectionType connectionType = <%= data.branding.codePrefix %>.RelayServic
 ```
 
 ```gdscript
-N/A
+# "ws", "tcp", "udp", "direct" or "invalid" (BrainCloudRelay.CONNECTION_TYPE_*)
+var connection_type: String = <%= data.branding.codePrefix %>.relay_service.get_connection_type()
 ```
 
 ```mdx-code-block
@@ -87,7 +89,8 @@ N/A
 ```
 
 ```lua
--- N/A
+-- <%= data.branding.codePrefix %>.relay.ConnectionType.WEBSOCKET, TCP, UDP, DIRECT or INVALID
+local connectionType = <%= data.branding.codePrefix %>.relay:getConnectionType()
 ```
 
 ```mdx-code-block

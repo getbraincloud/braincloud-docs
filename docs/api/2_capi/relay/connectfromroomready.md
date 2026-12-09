@@ -5,18 +5,19 @@ Connects to a lobby's match from its `ROOM_READY` event, whatever kind of server
 This is the way to connect for a lobby type that uses [direct connect](/api/capi/relay/enabledirectconnect): a direct lobby's `ROOM_READY` has no server address, and no `ROOM_ASSIGNED` event comes before it.
 
 :::info
-Direct connect is available in the C# client library from 6.2.
+Direct connect is available from 6.2. It isn't available on Roblox or WebGL, and in JavaScript it runs only under Node, not in a browser.
 :::
 
 ## Method Parameters
 
 | Parameter | Description |
 | --------- | ----------- |
-| preferredType | `WEBSOCKET`, `TCP` or `UDP`: the transport to use where the server offers a choice. |
+| preferredType | `WEBSOCKET`, `TCP` or `UDP` (in C++, `WS`, `TCP` or `UDP`; in GDScript, `"ws"`, `"tcp"` or `"udp"`; JavaScript reaches relay servers over `WEBSOCKET` only): the transport to use where the server offers a choice. |
 | useSsl | Use a secure WebSocket (wss) when connecting over WebSocket. |
-| roomReady | The `ROOM_READY` event as the lobby callback received it: the JSON string, or the parsed event (or its `data` object) as a `Dictionary<string, object>`. |
+| roomReady | The `ROOM_READY` event as the lobby callback received it: the JSON string, or the parsed event (or its `data` object) as a `Dictionary<string, object>`. In C++, the JSON string of the event or its `data` object. |
 | success | Called once connected, as for [Connect](/api/capi/relay/connect). |
 | failure | Called if the connection fails, as for [Connect](/api/capi/relay/connect), and also when the event can't be used. |
+| callback | C++ only, in place of `success` and `failure`: the `IRelayConnectCallback`, as for [Connect](/api/capi/relay/connect). |
 
 :::note
 
@@ -67,7 +68,17 @@ void OnLobbyEvent(string json)
 ```
 
 ```cpp
-// N/A
+// From the lobby callback (registerRTTLobbyCallback); this implements IRelayConnectCallback
+void rttCallback(const std::string& jsonData)
+{
+    Json::Value message;
+    Json::Reader reader;
+    reader.parse(jsonData, message);
+    if (message["operation"].asString() == "ROOM_READY")
+    {
+        <%= data.branding.codePrefix %>->getRelayService()->connectFromRoomReady(eRelayConnectionType::UDP, false, jsonData, this);
+    }
+}
 ```
 
 ```mdx-code-block
@@ -76,7 +87,16 @@ void OnLobbyEvent(string json)
 ```
 
 ```objectivec
-// N/A
+BCRelayConnectSuccessCompletionBlock successBlock; // define callback
+BCRelayConnectFailureCompletionBlock failureBlock; // define callback
+
+// From the lobby callback (registerRTTLobbyCallback), on its ROOM_READY event
+[[<%= data.branding.codePrefix %> relayService] connectFromRoomReady:BC_CONNECTION_TYPE_UDP
+                               useSsl:false
+                            roomReady:jsonData
+                       connectSuccess:successBlock
+                       connectFailure:failureBlock
+                             cbObject:nil];
 ```
 
 ```mdx-code-block
@@ -85,7 +105,13 @@ void OnLobbyEvent(string json)
 ```
 
 ```java
-// N/A
+// From the lobby callback (registerRTTLobbyCallback); this implements IRelayConnectCallback
+public void rttCallback(String jsonData) {
+    JSONObject message = new JSONObject(jsonData);
+    if (message.getString("operation").equals("ROOM_READY")) {
+        <%= data.branding.codePrefix %>.getRelayService().connectFromRoomReady(RelayConnectionType.UDP, false, jsonData, this);
+    }
+}
 ```
 
 ```mdx-code-block
@@ -94,7 +120,17 @@ void OnLobbyEvent(string json)
 ```
 
 ```javascript
-// N/A
+// From the lobby callback, on its ROOM_READY event. This client library reaches relay servers over WebSocket;
+// direct connect is Node only.
+if (result.operation === "ROOM_READY") {
+    <%= data.branding.codePrefix %>.relay.connectFromRoomReady(<%= data.branding.codePrefix %>.relay.ConnectionType.WEBSOCKET, false, result,
+        function () {
+            console.log("Connected");
+        },
+        function (message, status, reasonCode) {
+            console.log("Failed | " + status + " " + reasonCode + " " + message);
+        });
+}
 ```
 
 ```mdx-code-block
@@ -103,7 +139,20 @@ void OnLobbyEvent(string json)
 ```
 
 ```dart
-// N/A
+void successCallback(Map<String, dynamic>? jsonResponse) {
+  print("Connected");
+}
+void failureCallback(Map<String, dynamic>? jsonError) {
+  print("Failed | $jsonError");
+}
+
+// From the lobby callback (registerRTTLobbyCallback), on its ROOM_READY event
+<%= data.branding.codePrefix %>.relayService.connectFromRoomReady(
+    preferredType: RelayConnectionType.udp,
+    useSsl: false,
+    roomReady: jsonData,
+    onSuccess: successCallback,
+    onFailure: failureCallback);
 ```
 
 ```mdx-code-block
@@ -121,7 +170,16 @@ void OnLobbyEvent(string json)
 ```
 
 ```gdscript
-N/A
+# From the lobby callback, on its ROOM_READY event
+func _on_lobby_event(event: Dictionary) -> void:
+	if event.get("operation") == "ROOM_READY":
+		<%= data.branding.codePrefix %>.relay_service.connect_from_room_ready(BrainCloudRelay.CONNECTION_TYPE_UDP, false, event, _on_relay_connected, _on_relay_failed)
+
+func _on_relay_connected(result: Dictionary) -> void:
+	print("Connected")
+
+func _on_relay_failed(result: Dictionary) -> void:
+	print("Failed: %s" % result.get("status_message", ""))
 ```
 
 ```mdx-code-block
@@ -130,7 +188,17 @@ N/A
 ```
 
 ```lua
--- N/A
+local onSuccess = function(message)
+    print("Connected")
+end
+local onFailure = function(message, status, reasonCode)
+    print("Failed | " .. tostring(status) .. " " .. tostring(reasonCode) .. " " .. tostring(message))
+end
+
+-- From the lobby callback (registerRTTLobbyCallback), on its ROOM_READY event
+if event.operation == "ROOM_READY" then
+    <%= data.branding.codePrefix %>.relay:connectFromRoomReady(<%= data.branding.codePrefix %>.relay.ConnectionType.UDP, false, event, onSuccess, onFailure)
+end
 ```
 
 ```mdx-code-block
