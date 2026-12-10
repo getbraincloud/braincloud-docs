@@ -139,3 +139,39 @@ table.servop thead th:last-child {
 .menu__link--active, .menu__link--active:hover {
   color: var(--ifm-menu-color-active);
 }
+/* Sidebar navigation: smaller text; first-level items darker and medium
+   weight, nested items lighter. Active items keep the blue from
+   .menu__link--active above. */
+:root {
+  --bc-menu-top-color: #1c1e21;
+  --bc-menu-sub-color: #6b7280;
+}
+
+[data-theme='dark'] {
+  --bc-menu-top-color: #e3e3e3;
+  --bc-menu-sub-color: #9ca3af;
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.875rem;
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  font-weight: 400;
+}
+
+.theme-doc-sidebar-menu .menu__link:not(.menu__link--active) {
+  color: var(--bc-menu-sub-color);
+}
+
+.theme-doc-sidebar-menu [class*='-level-1'] > .menu__link,
+.theme-doc-sidebar-menu [class*='-level-1'] > .menu__list-item-collapsible > .menu__link {
+  font-weight: 500;
+}
+
+.theme-doc-sidebar-menu [class*='-level-1'] > .menu__link:not(.menu__link--active),
+.theme-doc-sidebar-menu [class*='-level-1'] > .menu__list-item-collapsible > .menu__link:not(.menu__link--active) {
+  color: var(--bc-menu-top-color);
+}
