@@ -169,13 +169,15 @@ table.servop thead th:last-child {
   padding-bottom: 0.1rem;
 }
 
-/* Smaller chevrons (Infima draws a 2rem icon in a 1.25rem box). */
+/* Smaller, lighter chevrons (Infima draws a 2rem icon in a 1.25rem box,
+   at 50% black). */
 .theme-doc-sidebar-menu .menu__caret::before,
 .theme-doc-sidebar-menu .menu__link--sublist-caret::after {
   width: 1rem;
   height: 1rem;
   min-width: 1rem;
   background-size: 1.25rem 1.25rem;
+  opacity: 0.7;
 }
 
 .theme-doc-sidebar-menu .menu__list-item:not(:first-child) {
