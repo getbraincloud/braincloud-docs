@@ -213,3 +213,10 @@ table.servop thead th:last-child {
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:not(.menu__link--active) {
   color: var(--bc-menu-l1-color);
 }
+
+/* Page title: Infima makes the first h1 3rem, which wraps long method names
+   like PostScoreToDynamicGroupLeaderboardUsingConfig. 2rem matches what
+   Infima already uses on small screens. */
+.markdown h1:first-child {
+  --ifm-h1-font-size: 2rem;
+}
