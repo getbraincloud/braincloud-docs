@@ -53,6 +53,17 @@ const config = {
   baseUrl: '/', // for s3 bucket
   onBrokenLinks: 'ignore',
   favicon: 'img/favicon.ico',
+  headTags: [
+    // Apply the saved sidebar width before first paint, so the sidebar doesn't
+    // jump from the default width. Same key and limits as
+    // src/theme/DocRoot/Layout/Sidebar/index.js.
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "(function(){try{var w=Number(localStorage.getItem('bcdocs.sidebarWidth'));if(w){w=Math.round(Math.max(220,Math.min(Math.min(700,window.innerWidth*0.6),w)));document.documentElement.style.setProperty('--doc-sidebar-width',w+'px','important');}}catch(e){}})();",
+    },
+  ],
   markdown: {
     // Preprocess MD/MDX content *before* MDX parsing so legacy `<%= ... %>` doesn't
     // crash MDX 3 (it tries to parse `<%` as JSX).
