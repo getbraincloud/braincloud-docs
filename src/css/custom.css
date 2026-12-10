@@ -162,6 +162,26 @@ table.servop thead th:last-child {
   font-weight: 400;
 }
 
+/* The category chevron button is taller than the link by default, which
+   makes category rows taller than page rows. */
+.theme-doc-sidebar-menu .menu__caret {
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+}
+
+/* Smaller chevrons (Infima draws a 2rem icon in a 1.25rem box). */
+.theme-doc-sidebar-menu .menu__caret::before,
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after {
+  width: 1rem;
+  height: 1rem;
+  min-width: 1rem;
+  background-size: 1.25rem 1.25rem;
+}
+
+.theme-doc-sidebar-menu .menu__list-item:not(:first-child) {
+  margin-top: 0.125rem;
+}
+
 .theme-doc-sidebar-menu .menu__link:not(.menu__link--active) {
   color: var(--bc-menu-sub-color);
 }
