@@ -139,21 +139,24 @@ table.servop thead th:last-child {
 .menu__link--active, .menu__link--active:hover {
   color: var(--ifm-menu-color-active);
 }
-/* Sidebar navigation: smaller text; first-level items darker and medium
-   weight, nested items lighter. Active items keep the blue from
-   .menu__link--active above. */
+/* Sidebar navigation: three visual levels. Level 1 is bold and darkest,
+   level 2 medium weight and dark grey, level 3 and deeper regular weight
+   and light grey. Active items keep the blue from .menu__link--active
+   above. */
 :root {
-  --bc-menu-top-color: #1c1e21;
-  --bc-menu-sub-color: #6b7280;
+  --bc-menu-l1-color: #1c1e21;
+  --bc-menu-l2-color: #3d434b;
+  --bc-menu-l3-color: #7a818c;
 }
 
 [data-theme='dark'] {
-  --bc-menu-top-color: #e3e3e3;
-  --bc-menu-sub-color: #9ca3af;
+  --bc-menu-l1-color: #f2f2f2;
+  --bc-menu-l2-color: #cdd1d6;
+  --bc-menu-l3-color: #959ba5;
 }
 
 .theme-doc-sidebar-menu {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .theme-doc-sidebar-menu .menu__link {
@@ -184,16 +187,29 @@ table.servop thead th:last-child {
   margin-top: 0.125rem;
 }
 
+/* Level 3 and deeper (the default for every link). */
 .theme-doc-sidebar-menu .menu__link:not(.menu__link--active) {
-  color: var(--bc-menu-sub-color);
+  color: var(--bc-menu-l3-color);
 }
 
-.theme-doc-sidebar-menu [class*='-level-1'] > .menu__link,
-.theme-doc-sidebar-menu [class*='-level-1'] > .menu__list-item-collapsible > .menu__link {
+/* Level 2 */
+.theme-doc-sidebar-item-link-level-2 > .menu__link,
+.theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible > .menu__link {
   font-weight: 500;
 }
 
-.theme-doc-sidebar-menu [class*='-level-1'] > .menu__link:not(.menu__link--active),
-.theme-doc-sidebar-menu [class*='-level-1'] > .menu__list-item-collapsible > .menu__link:not(.menu__link--active) {
-  color: var(--bc-menu-top-color);
+.theme-doc-sidebar-item-link-level-2 > .menu__link:not(.menu__link--active),
+.theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible > .menu__link:not(.menu__link--active) {
+  color: var(--bc-menu-l2-color);
+}
+
+/* Level 1 */
+.theme-doc-sidebar-item-link-level-1 > .menu__link,
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  font-weight: 600;
+}
+
+.theme-doc-sidebar-item-link-level-1 > .menu__link:not(.menu__link--active),
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:not(.menu__link--active) {
+  color: var(--bc-menu-l1-color);
 }
