@@ -193,3 +193,13 @@ if (postResult.status == 200) {
 ```
 </details>
 
+<details>
+<summary>Common Error Code</summary>
+
+### Status Codes
+
+Code | Name | Description
+---- | ---- | -----------
+41074 | ITEM_CATEGORY_HIDDEN | The item definition is REVOKED and its category is hidden. Un-hide the category, with [SysEditCatalogItemCategory](/api/capi/itemcatalog/syseditcatalogitemcategory), before changing its state.
+
+</details>

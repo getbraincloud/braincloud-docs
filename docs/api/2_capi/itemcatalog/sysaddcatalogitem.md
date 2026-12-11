@@ -384,3 +384,15 @@ var postResult = itemCatalogProxy.sysAddCatalogItem(defId, itemDefData);
 }
 ```
 </details>
+
+<details>
+<summary>Common Error Code</summary>
+
+### Status Codes
+
+Code | Name | Description
+---- | ---- | -----------
+41068 | ITEM_CATEGORY_NOT_CONFIGURED | The item definition's category isn't one of the app's item categories. Create the category first. Checked only once the app has any item categories.
+41074 | ITEM_CATEGORY_HIDDEN | The item definition's category is hidden. Only REVOKED item definitions can use a hidden category, so choose one that isn't hidden.
+
+</details>
