@@ -42,4 +42,12 @@ This service is primarily used to retrieve lists of items from the catalog for d
 * [SysRetireCatalogItem](/api/capi/itemcatalog/sysretirecatalogitem) - Retire the specified catalog item on the server.
 * [SysRevokeCatalogItem](/api/capi/itemcatalog/sysrevokecatalogitem) - Revoke the specified catalog item on the server.
 
+#### Item Categories
+* [SysGetCatalogItemCategory](/api/capi/itemcatalog/sysgetcatalogitemcategory) - Gets one of the app's item categories.
+* [SysGetCatalogItemCategoriesPage](/api/capi/itemcatalog/sysgetcatalogitemcategoriespage) - Gets a page of the app's item categories.
+* [SysGetCatalogItemCategoriesPageOffset](/api/capi/itemcatalog/sysgetcatalogitemcategoriespageoffset) - Gets another page of item categories, offset from an earlier page.
+* [SysAddCatalogItemCategory](/api/capi/itemcatalog/sysaddcatalogitemcategory) - Creates an item category.
+* [SysEditCatalogItemCategory](/api/capi/itemcatalog/syseditcatalogitemcategory) - Updates an item category.
+* [SysDeleteCatalogItemCategory](/api/capi/itemcatalog/sysdeletecatalogitemcategory) - Deletes an item category that no item definition uses.
+
 <DocCardList />

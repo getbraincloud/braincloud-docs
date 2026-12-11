@@ -37,6 +37,14 @@ This service is primarily used to retrieve lists of items from the catalog for d
 * [SysRetireCatalogItem](/api/s2s/itemcatalog/sysretirecatalogitem) - Retire the specified catalog item on the server.
 * [SysRevokeCatalogItem](/api/s2s/itemcatalog/sysrevokecatalogitem) - Revoke the specified catalog item on the server.
 
+#### Item Categories
+* [SysGetCatalogItemCategory](/api/capi/itemcatalog/sysgetcatalogitemcategory) - Gets one of the app's item categories.
+* [SysGetCatalogItemCategoriesPage](/api/capi/itemcatalog/sysgetcatalogitemcategoriespage) - Gets a page of the app's item categories.
+* [SysGetCatalogItemCategoriesPageOffset](/api/capi/itemcatalog/sysgetcatalogitemcategoriespageoffset) - Gets another page of item categories, offset from an earlier page.
+* [SysAddCatalogItemCategory](/api/capi/itemcatalog/sysaddcatalogitemcategory) - Creates an item category.
+* [SysEditCatalogItemCategory](/api/capi/itemcatalog/syseditcatalogitemcategory) - Updates an item category.
+* [SysDeleteCatalogItemCategory](/api/capi/itemcatalog/sysdeletecatalogitemcategory) - Deletes an item category that no item definition uses.
+
 :::tip
 All the client APIs that the names beigin with <strong>"Sys"</strong> <em>are</em> also available to S2S. 
 For the usages of the S2S customEntity APIs (if they are not listed at this section),
